@@ -1,0 +1,784 @@
+
+PRODUCT REQUIREMENTS DOCUMENT
+MathQuest Adventures: Division as Equal Sharing
+
+A Gamified Mathematics Learning Platform for Grade 2 Students
+
+Field
+Details
+Document Type
+Product Requirements Document (PRD)
+Product Name
+MathQuest Adventures
+Module
+Division – Division as Equal Sharing
+Target Audience
+Grade 2 Students (Ages 7–8), Globally
+Version
+1.0 — Initial Release
+Status
+Implementation-Ready
+Curriculum Alignment
+Singapore Math, Common Core, UK KS1, Australian Curriculum, CBSE/ICSE
+Platform
+Web (Desktop, Tablet, Mobile, Chromebook)
+Learning Philosophy
+Simulation-First, Story-Driven, Discovery-Based
+Confidentiality
+Internal — Confidential
+
+1. Executive Summary
+MathQuest Adventures is a simulation-first, story-driven gamified mathematics learning platform designed exclusively for Grade 2 students (ages 7–8) worldwide. This Product Requirements Document defines the complete learning experience, feature set, content architecture, gamification systems, and accessibility requirements for the 'Division as Equal Sharing' module.
+
+Inspired by the award-winning methodology demonstrated at equal-tau.vercel.app, MathQuest Adventures departs fundamentally from traditional e-learning frameworks. Instead of presenting division as an abstract arithmetic operation, the platform introduces it as a natural, joyful act of sharing — something children already understand intuitively from daily life.
+
+The platform is structured as an interactive global adventure story where students travel with a diverse cast of characters across themed worlds, unlocking division concepts through hands-on simulations, guided discovery, and progressive challenges — before they ever see a formal division symbol.
+
+Core Philosophy: Children learn division best not by reading about it, but by doing it — sharing treasure with pirates, feeding animals equally, distributing party gifts, and splitting gems among friends. Formal notation comes after deep conceptual understanding.
+
+This document serves as the authoritative specification for product designers, curriculum designers, animators, audio engineers, developers, and stakeholders involved in building the platform.
+
+2. Product Vision
+Vision Statement: To be the world's most immersive, joyful, and effective mathematics learning experience for young children — where every concept is discovered, not delivered.
+
+MathQuest Adventures envisions a world where no child struggles with mathematics because it is too abstract too soon. By grounding mathematical operations in stories, simulations, and sensory experiences, the platform transforms abstract concepts into concrete, memorable adventures.
+
+Strategic Vision Pillars
+Story-First Learning: Every mathematical concept lives inside a narrative. Students are travelers, not test-takers.
+Simulation Before Notation: Students drag, share, group, and discover before they see any formal symbol.
+Audio-Driven Immersion: Human-like narration guides every screen — no reading required to learn.
+Adaptive Intelligence: The platform responds to each student's pace, strengths, and knowledge gaps in real time.
+Global Accessibility: Designed from inception for students across continents, languages, and ability levels.
+Teacher and Parent Empowerment: Detailed progress reports, printable worksheets, and curriculum mapping for educators.
+
+3. Educational Goals
+3.1 Conceptual Foundation
+The division module is grounded in the understanding that division is fundamentally a sharing and grouping experience. Students in Grade 2 are at the concrete operational stage of cognitive development (Piaget), meaning they learn best through physical and visual manipulation of objects — which this platform replicates digitally.
+
+3.2 Learning Outcomes
+Upon completing the Division as Equal Sharing module, students will have mastered the following competencies:
+
+#
+Learning Outcome
+Curriculum Standard
+Assessment Method
+1
+Understand equal sharing as fair distribution of objects among groups
+Common Core 2.OA, Singapore Math P2, CBSE Gr.2
+Simulation + Formative Quiz
+2
+Understand division as creation of equal groups from a total
+UK KS1, Australian Curriculum ACMNA032
+Grouping Simulation + Assessment
+3
+Physically share objects equally among 2, 3, 4, and 5 groups
+All standards
+Interactive Drag-and-Drop
+4
+Determine how many items each group receives after equal sharing
+Common Core, Singapore Math
+Guided Practice + Quiz
+5
+Understand the relationship between sharing and division operations
+UK KS1, Common Core 3.OA.A
+Reflection Activities
+6
+Master division vocabulary: divide, share, group, equal, each, left over
+All standards
+Vocabulary Activities
+7
+Solve simple division word problems with visual support
+Common Core 3.OA.A.3, Singapore Math
+Story Problems
+8
+Create and interpret visual models of division (arrays, sharing diagrams)
+Australian Curriculum, UK KS1
+Visual Model Activities
+9
+Connect equal sharing with repeated subtraction at introductory level
+Common Core, Singapore Math Advanced
+Conceptual Bridge Activities
+10
+Write and interpret simple division sentences (12 ÷ 3 = 4)
+Common Core, Singapore Math P3 Preview
+Formal Notation Activities
+
+4. User Personas
+4.1 Primary Persona: The Student
+Attribute
+Details
+Name
+Emma (representative student persona)
+Age
+7–8 years old (Grade 2)
+Location
+Global — USA, UK, India, Singapore, Australia, and beyond
+Tech Proficiency
+Comfortable with tablets and touchscreens; shorter attention spans (8–12 min focused sessions)
+Learning Style
+Visual and kinesthetic; learns best through doing, not reading
+Motivations
+Games, stories, earning rewards, seeing characters advance, completing challenges
+Frustrations
+Abstract symbols without context, too much text, repetitive worksheets, no clear feedback
+Goals
+To feel smart, to have fun while learning, to unlock new adventures
+Key Needs
+Simple language, immediate feedback, audio guidance, short sessions, sense of progress
+
+4.2 Secondary Persona: The Parent
+Attribute
+Details
+Name
+Sarah (representative parent persona)
+Age
+30–45 years old
+Tech Proficiency
+Moderate to high; uses apps for education management
+Motivations
+Child's academic success, fun learning at home, curriculum alignment, cost-effectiveness
+Frustrations
+Screen time without educational value, unclear progress, inability to track learning
+Goals
+Supplement school learning, provide quality homework support, receive progress reports
+Key Needs
+Progress dashboard, printable worksheets, curriculum mapping, simple onboarding
+
+4.3 Tertiary Persona: The Teacher
+Attribute
+Details
+Name
+Mr. Michael (representative teacher persona)
+Age
+25–55 years old
+Role
+Grade 2 classroom teacher, homeschool educator, or learning support specialist
+Tech Proficiency
+Moderate; uses edtech tools regularly
+Motivations
+Student mastery, curriculum coverage, differentiated instruction, assessment data
+Frustrations
+One-size-fits-all tools, lack of reporting, misalignment with curriculum standards
+Goals
+Monitor class progress, assign targeted practice, generate printable resources
+Key Needs
+Teacher dashboard, class progress reports, printable worksheets, curriculum mapping documentation
+
+5. Problem Statement
+The Core Problem: Division is the first arithmetic operation that young children find genuinely confusing — not because it is difficult, but because it is consistently introduced as an abstract symbol before students have built a concrete, sensory understanding of what it means to share equally.
+
+Research across multiple educational systems confirms the following pain points for Grade 2 learners:
+Abstract Notation Before Concept: The division symbol (÷) is introduced before students understand what dividing means in real life.
+Missing Concrete Stage: Digital tools skip the Concrete-Pictorial-Abstract (CPA) progression recommended by Singapore Math and endorsed globally.
+Passive Learning: Most platforms present information to students rather than letting them discover it through interaction.
+Low Engagement: Worksheet-style digital platforms fail to hold the attention of 7–8 year olds who are wired for play and narrative.
+No Audio Support: Students with reading difficulties or those learning in a second language cannot access text-heavy content.
+Zero Personalization: Static content cannot adapt to a student who already understands basic sharing but struggles with remainders.
+
+6. Solution Overview
+MathQuest Adventures solves these problems through a five-layer educational architecture:
+
+Layer
+Solution Component
+Purpose
+1
+Story-Driven Context
+Embed every concept inside a narrative adventure that motivates continued engagement
+2
+Simulation-First Discovery
+Students physically share objects before encountering any formal notation
+3
+Audio-Guided Learning
+Human-like narration removes reading barriers and guides every interaction
+4
+Progressive Concept Disclosure
+One idea per screen, revealed gradually — never overwhelming the learner
+5
+Adaptive Gamification
+XP, rewards, and branching difficulty keep every student in their optimal learning zone
+
+7. Curriculum Mapping
+7.1 Division as Equal Sharing
+Core concept: Division is the act of distributing a total quantity into equal groups. This module introduces division entirely through sharing scenarios before any formal notation.
+
+Curriculum Standard
+Specific Outcome
+Module Coverage
+Common Core (USA) — 2.OA.C.3
+Determine whether a group has an odd or even number by pairing objects
+Equal sharing simulations
+Common Core (USA) — 3.OA.A.2
+Interpret whole-number quotients as sharing equally among groups
+All division simulations
+Singapore Math P2
+Share objects equally into groups; relate sharing to division
+Core simulation engine
+UK Key Stage 1 — MA2
+Solve problems involving multiplication and division using materials
+Manipulative simulations
+Australian Curriculum — ACMNA032
+Group and share collections of objects; investigate commutativity
+Grouping engine
+CBSE Grade 2 — Mathematics
+Introduction to division through equal grouping
+Guided practice activities
+
+7.2 Equal Groups
+Understanding that equal groups have the same number of objects
+Creating equal groups from a given total
+Recognizing equal groups in real-world contexts (rows of seats, boxes of crayons, groups of children)
+Distinguishing equal from unequal groups visually
+
+7.3 Sharing Objects Equally
+One-by-one distribution (dealing out, like dealing cards)
+Verifying equality after sharing (counting each group)
+Identifying when sharing is not possible equally (remainders — introductory level)
+
+7.4 Division Vocabulary
+Vocabulary Term
+Child-Friendly Definition
+Context of Introduction
+Divide
+To split something into equal groups
+Act 1 — Treasure Sharing
+Share
+To give equal amounts to everyone
+Act 1 — Introduction
+Group
+A set of things that belong together
+Act 1 — Grouping Simulation
+Equal
+The same amount in each group
+Act 1 — Discovery Moment
+Each
+Every one of the groups gets this many
+Act 2 — Guided Practice
+Left Over / Remainder
+The objects that cannot be shared equally
+Act 3 — Challenge Level
+Quotient
+The answer when we divide (preview concept)
+Act 4 — Formal Introduction
+
+7.5 Visual Models of Division
+Sharing diagrams: circles representing groups, with objects distributed into them
+Bar models (Singapore Math): visual representation of total and groups
+Array models: rows and columns showing equal groups
+Number line jumps: equal subtraction jumps connecting to repeated subtraction
+
+7.6 Real-World Sharing Problems
+Context
+Example Problem
+Mathematical Structure
+Sharing Apples
+8 apples shared equally among 4 friends. How many each?
+8 ÷ 4 = ?
+Sharing Treasure
+12 gold coins shared equally among 3 pirates. How many each?
+12 ÷ 3 = ?
+Sharing Gems
+15 gems divided equally into 5 bags. How many per bag?
+15 ÷ 5 = ?
+Sharing Toys
+10 toys shared equally among 2 children. How many each?
+10 ÷ 2 = ?
+Party Balloons
+16 balloons shared equally among 4 tables. How many per table?
+16 ÷ 4 = ?
+Animal Food
+20 fish shared equally among 5 seals. How many fish each?
+20 ÷ 5 = ?
+
+
+8. Learning Experience Framework
+The learning journey follows a research-backed 10-stage progression inspired by the Equal methodology. Every stage is carefully designed to build on the previous one, ensuring no student is left behind and no concept feels sudden.
+
+Stage
+Name
+Duration
+Primary Activity
+Student Role
+1
+Story
+3–4 min
+Cinematic narrative introduction
+Passive observer becoming emotionally invested
+2
+Exploration
+2–3 min
+Free interaction with the simulation environment
+Curious explorer discovering the space
+3
+Simulation
+5–8 min
+Guided discovery through hands-on sharing
+Active discoverer making the concept tangible
+4
+Guided Learning
+4–6 min
+Narrated concept explanation with visuals
+Attentive learner connecting visuals to concepts
+5
+Interactive Learning
+5–7 min
+Semi-guided practice with immediate feedback
+Engaged practitioner applying the concept
+6
+Practice
+8–10 min
+Independent problem-solving
+Confident problem-solver working independently
+7
+Challenge
+5–8 min
+Timed or boss-battle difficulty mode
+Competitive challenger testing mastery
+8
+Assessment
+4–6 min
+Adaptive quiz measuring understanding depth
+Honest self-measurer demonstrating knowledge
+9
+Worksheet
+Async
+Printable take-home reinforcement activity
+Home learner bridging digital and physical
+10
+Mastery
+2–3 min
+Celebration, badge award, story unlock
+Champion celebrating achievement
+
+Stage 1: Story
+Each lesson opens with a short cinematic scene rendered in the platform's signature illustrated style. The opening establishes the problem the characters face — a problem that requires division to solve. The narration is emotionally engaging, the music is adventurous, and the visual storytelling creates immediate investment before a single mathematical concept is introduced. Students do not choose to skip this stage — they are drawn into it.
+
+Stage 2: Exploration
+Before any instruction, students are invited to explore the simulation environment freely. They tap objects, move items around, and discover the visual space. This is a low-stakes play period with no wrong answers. The narrator might say: 'Look at all these gems! I wonder what you could do with them?' This exploration stage activates natural curiosity and ensures students understand the physical context before instruction begins.
+
+Stage 3: Simulation
+This is the heart of the MathQuest methodology. Students are presented with a real sharing problem embedded in the story — sharing treasure among pirates, distributing food among animals, or dividing gems into magical bags. They physically drag and drop objects one by one into groups, discovering equal distribution through action. No equation appears yet. When all objects are distributed equally, the simulation celebrates with animation and sound. Students have discovered division without being told anything about division.
+
+Stage 4: Guided Learning
+Only after the simulation experience does the narrator introduce the mathematical concept explicitly. Using vocabulary that matches exactly what the student just experienced ('That's called sharing equally — in mathematics, we call this dividing!'), the guided learning screen connects the simulation experience to formal mathematical language. One concept per screen. Visual representations (sharing diagrams, group circles, bar models) appear synchronized with narration. Students see the same objects they just shared, now organized into a formal visual model.
+
+Stage 5: Interactive Learning
+Students practice the concept with narrated support still active. Problems are semi-guided — the platform highlights what to do next if a student hesitates for more than 8 seconds. Multiple representations of the same problem appear: physical sharing, division sentence, and bar model simultaneously. Students can switch between views at any time. Errors trigger friendly, non-judgmental hints from the story characters, never negative feedback.
+
+Stage 6: Practice
+Independent practice features dynamically generated problems across a variety of contexts (sharing fruits, toys, treasures, animals). No two students see the same problem set. Problems increase in difficulty through four micro-levels within the practice stage: basic sharing (2 groups), three-group sharing, four-group sharing, and five-group sharing. Students control their own pace; there is no time pressure in this stage.
+
+Stage 7: Challenge
+The Challenge stage introduces time-limited activities and 'Boss Battles' where students must correctly answer a series of problems to defeat a mathematical villain (a mischievous monster trying to steal the treasure). This stage is optional for students who are not ready, but is automatically surfaced for students who have demonstrated mastery in the practice stage. Boss Battle victories unlock exclusive story content.
+
+Stage 8: Assessment
+The adaptive assessment presents 8–10 questions that span the full range of learning outcomes for the lesson. Questions adapt in real time: if a student answers correctly, the next question is slightly harder; if incorrectly, the next question revisits the same concept with a different representation. Assessment results are stored and immediately influence the student's mastery profile. No grades are displayed to the student; instead, stars and achievement levels are awarded.
+
+Stage 9: Worksheet
+Upon completing the assessment, a printable worksheet is automatically generated, customized to the student's performance level. Struggling students receive scaffolded worksheets with more visual support; advanced students receive enrichment worksheets with greater complexity. Worksheets are styled consistently with the platform's visual aesthetic and include the lesson's story characters to maintain engagement.
+
+Stage 10: Mastery
+Completion triggers a celebration sequence: the story chapter advances, a badge is awarded, XP and coins are deposited, and a new world or character is unlocked. The mastery screen shows the student's star rating for the lesson, a summary of what they learned in child-friendly language, and a preview of the next adventure waiting for them.
+
+
+9. Gamified Story Design
+9.1 Story Arc: The Equal Explorers
+The Equal Explorers is a globe-trotting adventure story where a group of young friends discover a magical island where everything has been scrambled — treasures, animals, food, and gifts — all mixed up and unequal. Only by learning the ancient art of equal sharing can they restore balance to the world.
+
+The story unfolds across four acts, each corresponding to a cluster of division concepts:
+Act 1 — The Treasure Island Mystery: Introduction to equal sharing through treasure distribution
+Act 2 — The Enchanted Animal Kingdom: Equal sharing in context of feeding animals
+Act 3 — The Grand Birthday Expedition: Sharing party gifts and supplies equally
+Act 4 — The Crystal Cavern Challenge: Grouping gems and mastering formal division notation
+
+9.2 Characters
+Character
+Role
+Personality
+Visual Style
+Liam
+Player's main guide and best friend
+Adventurous, encouraging, slightly clumsy
+Curly red hair, explorer's hat, freckles
+Sophia
+Mathematics prodigy and puzzle solver
+Thoughtful, precise, loves patterns
+Dark braids, round glasses, notebook always in hand
+Emma
+Creative storyteller and morale booster
+Warm, imaginative, emotionally expressive
+Afro puffs, colorful clothing, always smiling
+John
+Tech-savvy gadget expert
+Curious, inventive, asks great questions
+Spiky black hair, light-up sneakers, backpack full of devices
+Sarah
+Cultural ambassador and world expert
+Wise, calm, knows something about every place
+Long black hair, traditional accessories, soft-spoken
+Mike
+The competitive challenger (friendly rival)
+Energetic, sporty, loves timed challenges
+Athletic build, baseball cap, always ready to race
+Captain Divido (villain)
+The scrambling villain who mixed everything up
+Chaotic, dramatic, secretly wants to learn
+Dramatic pirate costume, dramatic monologues, reformed in Act 4
+
+9.3 Worlds
+World
+Name
+Setting
+Division Concepts Covered
+World 1
+Treasure Island
+Tropical pirate island with golden beaches
+Basic equal sharing — 2 and 3 groups
+World 2
+Animal Kingdom
+Lush safari with talking animals
+Equal sharing — 4 and 5 groups; introduction to grouping
+World 3
+Birthday City
+Magical city always in celebration
+Equal sharing with remainders (introductory)
+World 4
+Crystal Cavern
+Glowing underground gem caves
+Formal division notation and sentences
+
+9.4 Missions
+Each world contains 4–6 missions. Each mission covers one learning outcome.
+Missions are unlocked sequentially; completing a mission always advances the story.
+Every mission ends with a unique story cutscene rewarding the mathematical achievement narratively.
+Optional side missions (marked with a star) offer enrichment for advanced students.
+
+9.5 Rewards
+Reward Type
+How Earned
+What It Unlocks
+XP (Experience Points)
+Every correct answer, every completed stage
+Character level progression
+Gold Coins
+Completing missions, bonus rounds, daily streaks
+Cosmetic items, character accessories
+Stars (1–3 per mission)
+Assessment accuracy: 1 star = 60%+, 2 = 80%+, 3 = 95%+
+World completion badges
+Badges
+Achieving mastery milestones
+Profile display, parent/teacher reports
+Story Chapters
+Completing all missions in a world
+Next world unlocked, narrative continuation
+Character Costumes
+Collecting all stars in a world
+Visual customization of story characters
+Secret Rooms
+Boss Battle victories
+Hidden mini-stories and bonus challenges
+
+9.6 Progression System
+The progression system is designed to ensure that every student — regardless of pace — always feels like they are advancing:
+Micro-progress: XP awarded for every correct answer (never for incorrect), creating constant forward momentum.
+Streak System: Daily login streaks award bonus coins and protect with 'streak shields' usable once per week.
+Mastery Levels: Each concept has Bronze, Silver, Gold, and Diamond mastery tiers, encouraging re-engagement.
+World Map Visualization: A physical map shows the student's journey, with completed areas glowing and upcoming areas teased.
+Character Leveling: The student's chosen avatar levels up alongside mathematical progress, with new accessories unlocked at each tier.
+
+
+10. Learning Simulation Design
+10.1 Equal Sharing Discovery Simulation
+The foundational simulation. Students see a pile of identical objects (gems, apples, treasure coins) and a set of groups (treasure chests, baskets, character plates). The narrator says: 'These 12 gems need to go into 3 treasure chests. Can you share them equally? Put the same number in each chest!'
+
+Interaction: Students drag gems one at a time (or in groups via drag-lasso) into the target groups.
+Visual Feedback: Group totals display dynamically as objects are dropped. When groups are unequal, a gentle 'wobble' animation indicates imbalance. When all groups are equal, a celebration animation fires.
+Discovery Moment: The narrator names the concept: 'You put 4 gems in each chest! That's equal sharing — everyone gets the SAME amount!'
+Retry Logic: If a student makes an error (one group has more than others), the platform offers a hint after 2 errors: 'Try putting just one gem at a time, taking turns with each chest.'
+
+10.2 Sharing Treasure Simulation
+Pirate-themed scenario embedded in Act 1 of the story. Captain Divido has mixed up all the treasure. Liam and friends must share it equally before the tide comes in.
+
+Manipulatives: Gold coins, gem bags, treasure chests, pirate character plates
+Groups: 2–4 pirate characters waiting for their share
+Special Mechanic: 'Treasure Scales' visual — a balance scale shows equality achieved when all pans are level
+Story Integration: Characters celebrate or react in real-time as treasure is distributed correctly
+Difficulty Range: 6÷2 (introductory) through 20÷4 (advanced)
+
+10.3 Animal Feeding Simulation
+Embedded in Act 2. The animal keeper has lost count of who gets what. Students must help feed each animal the correct equal amount.
+
+Manipulatives: Fish for seals, carrots for rabbits, bananas for monkeys, fruit baskets for bears
+Groups: Animal enclosures with hungry animal animations waiting eagerly
+Special Mechanic: Animals 'eat' the food with a satisfying animation when the correct amount is placed — creating multi-sensory feedback
+Emotional Hook: Animals look sad when empty, happy and animated when fed correctly
+Difficulty Range: 10÷2 through 25÷5
+
+10.4 Party Sharing Simulation
+Embedded in Act 3. Emma's birthday party! Gifts, balloons, and candy bags need to be shared equally among all the guests at the tables.
+
+Manipulatives: Wrapped gift boxes, balloon bundles, candy bags, cupcakes
+Groups: Party tables with place cards showing character names
+Special Mechanic: Party decorations animate progressively as more items are correctly distributed — creating a visual countdown to party completion
+Bonus Content: Correct equal distribution triggers a party mini-celebration with confetti and music
+Remainder Introduction: Some party problems have one extra item — introducing the concept of 'left over' in a natural, low-stakes way
+
+10.5 Division Grouping Simulation
+The advanced simulation in Act 4, introducing grouping as a second model of division (creating equal groups from a total, rather than distributing one-by-one).
+
+Interaction: Students circle groups of objects rather than distributing individual items — a fundamentally different physical experience that reveals the same mathematical truth
+Visual Manipulatives: Magic crystals arranged in a field; students draw circles around groups of equal size
+Discovery Moment: The narrator connects both models: 'Last time we shared 12 gems into 3 chests. This time, we made groups of 4. Both give us 3 groups! Division works both ways!'
+Bridge to Notation: After the grouping simulation, the formal division sentence appears, constructed piece by piece with narration
+
+11. Audio Learning System
+The MathQuest platform is audio-first. Every screen is fully comprehensible with sound alone — no reading required. This ensures accessibility for emerging readers, ESL students, and auditory learners.
+
+11.1 Narration Philosophy
+Human-like delivery: All narration is recorded by professional voice actors, not generated TTS, for warmth and expressiveness.
+Emotionally expressive: Narrators convey excitement, wonder, encouragement, and gentle redirection through vocal tone.
+Character voices: Each story character (Liam, Sophia, Emma, John, Sarah, Mike) has a distinct voice, age-appropriate speech pattern, and consistent emotional tone.
+Pacing: Narration pauses at interaction points, resumes after student action, and responds to correct vs. incorrect answers with different vocal cues.
+
+11.2 Narration Integration Across Screen Types
+Screen Type
+Narration Role
+Timing
+Story Screen
+Cinematic narrator describes the scene; characters speak dialogue
+Continuous, script-driven
+Exploration Screen
+Encouraging open-ended prompts; no instruction
+Triggered by idle time (8 sec silence)
+Simulation Screen
+Step-by-step guidance synchronized with object animations
+Event-triggered and time-triggered
+Guided Learning Screen
+Full concept explanation synchronized with visual reveals
+Segment-by-segment, manually advanceable
+Practice Screen
+Reads each problem aloud automatically; provides hint narration after 2 errors
+Auto on problem load; hint on trigger
+Assessment Screen
+Reads each question and all answer options aloud
+Auto on question display
+Celebration Screen
+Congratulatory character voices and narrator celebration message
+Auto on correct completion
+
+11.3 Audio Asset Specifications
+Format: MP3 (primary) and WebM (fallback), 128kbps minimum
+Narration: Professional voice actors, child-directed delivery, recorded in isolation booths
+Music: Original ambient scores per world, dynamically layered (base + victory + challenge layers)
+Sound Effects: Custom-designed for every interaction type (drop, correct, incorrect, level-up, unlock)
+Total Audio Assets: Estimated 400+ audio files for full module
+
+12. Practice System
+12.1 Guided Practice
+The first practice layer. The narrator remains active, reading problems aloud and providing structure. After each answer — correct or incorrect — the narrator explains why, using a different approach than the original problem (connecting to a second visual model or a story reference). Students cannot fail guided practice — they can always try again.
+
+12.2 Independent Practice
+10–15 dynamically generated problems per lesson, presented without narration (student can tap the audio icon to hear the problem read aloud). Problems span all representation types: visual sharing diagrams, word problems, and division sentence completion. Students earn XP for each correct answer and see a progress bar advancing with each problem.
+
+12.3 Timed Challenges
+Optional speed rounds available after completing independent practice. The student has 60 seconds to answer as many problems as possible. Correct answers earn bonus coins. The leaderboard updates in real time if the student has friends or classmates on the platform.
+
+12.4 Boss Battles
+Narrative frame: Captain Divido appears and challenges the student to a division duel.
+Mechanic: 5 questions in sequence; each correct answer deals damage to the boss; each incorrect answer loses one of 3 'hearts'.
+Winning: All 5 correct unlocks a secret story chapter and exclusive badge.
+Losing: Boss retreats with a funny animation; student may retry immediately or return to practice.
+Difficulty: Boss Battle questions always include the lesson's hardest problem types — 5-group sharing, remainders, and formal division sentences.
+
+12.5 Mini Games
+Mini Game
+Description
+Division Concept Reinforced
+Gem Sorter
+Sort falling gems into equal buckets before they overflow
+Equal sharing speed and accuracy
+Pirate Ship Balance
+Balance two sides of a pirate ship by equalizing treasure loads
+Understanding equal quantities
+Cookie Distributor
+A conveyor belt of cookies; divide them equally among waiting characters
+Sequential equal distribution
+Crystal Catcher
+Falling crystals must be caught in groups of equal size
+Equal grouping
+Division Dice
+Roll dice to generate a sharing problem; solve it before the sand timer empties
+Mixed practice under time pressure
+
+
+13. Question Generation System
+Every question in MathQuest Adventures is dynamically generated. There are no hardcoded question banks. Students experience unlimited replayability across all practice modes.
+
+13.1 Equal Sharing Questions
+Generator parameters: Total (dividend) selected from [4, 6, 8, 9, 10, 12, 15, 16, 18, 20]; Divisor selected from [2, 3, 4, 5]; context randomly selected from approved story contexts. Rendered as drag-and-drop simulation or visual multiple choice.
+
+13.2 Division Sentence Questions
+Fill-in-the-blank format: [Total] ÷ [Divisor] = ___; or [Total] ÷ ___ = [Quotient]; or ___ ÷ [Divisor] = [Quotient]. Each blank type tests different aspects of the division relationship.
+
+13.3 Visual Division Questions
+Generated visual showing groups with objects distributed; student selects the correct division sentence that matches the visual from 3 or 4 options. Distractors are systematically designed to catch common misconceptions (confusing dividend and quotient, confusing divisor and quotient).
+
+13.4 Story-Based Word Problems
+Template-based generation with randomized character names, contexts, numbers, and objects. Example template: '[Character] has [Total] [Objects]. [He/She] shares them equally among [Divisor] friends. How many does each friend get?' — with every bracketed element randomized from approved pools.
+
+13.5 Challenge and Adaptive Questions
+Challenge questions may introduce two-step problems: 'Liam has 4 bags, each with 3 coins. If he shares all the coins equally among 6 friends, how many does each friend get?'
+Adaptive logic: Accuracy tracking triggers difficulty adjustment every 3 questions. 90%+ accuracy for 3 consecutive questions triggers a difficulty increase. Below 60% accuracy for 2 consecutive questions triggers a difficulty decrease with visual model support reintroduced.
+
+14. Gamification Framework
+Element
+Description
+Student Visibility
+XP (Experience Points)
+Awarded for every correct answer (base 10 XP), stage completion (50 XP), and mastery (100 XP). Never deducted.
+Progress bar + level display
+Gold Coins
+Awarded for mission completion (20), Boss Battle victory (50), daily streak (10/day). Used in cosmetic shop.
+Coin counter in top bar
+Stars (1–3)
+Per-mission rating based on assessment accuracy. Required for world completion.
+Star display on mission map
+Badges
+Achievement-based awards for specific milestones (e.g., 'Sharing Expert', 'Boss Slayer', '7-Day Streak')
+Badge collection screen
+Leaderboards
+Class and global weekly leaderboards ranked by XP earned that week (not total). Resets every Monday.
+Optional, opt-in by teacher
+Character Levels
+Student avatar levels 1–50 across the full platform. Each level unlocks a cosmetic item.
+Character profile screen
+Unlockables
+New worlds, story chapters, character costumes, background themes, music tracks.
+World map + wardrobe screen
+
+15. Assessment Framework
+15.1 Formative Assessment
+Continuous, embedded assessment occurs throughout every simulation and practice session. The platform tracks accuracy per concept, attempts per question, time-to-answer, and hint usage. This data is invisible to the student but actively used to adapt content in real time.
+
+15.2 Summative Assessment
+At the end of each lesson, an 8–10 question adaptive quiz spans all learning outcomes. Results generate a star rating, a concept mastery percentage, and a printable report for parents and teachers. Summative assessments can be retaken up to 3 times before the platform recommends a teacher consultation flag.
+
+15.3 Mastery Tracking
+Mastery Level
+Score Range
+Platform Response
+Emerging (Bronze)
+Below 60%
+Redirect to guided practice; additional simulations unlocked
+Developing (Silver)
+60–79%
+Standard progression; additional independent practice recommended
+Proficient (Gold)
+80–94%
+Normal progression with challenge content unlocked
+Mastery (Diamond)
+95–100%
+Accelerated progression; enrichment content and next topic preview unlocked
+
+16. Printable Worksheet System
+Every completed lesson generates a printable PDF worksheet automatically tailored to the student's performance. Worksheets maintain the platform's visual aesthetic, featuring story characters as visual anchors.
+
+Worksheet Type
+Content
+Generated When
+Scaffolded Worksheet
+Visual-heavy, sharing diagrams pre-drawn, simpler number ranges
+Assessment score below 80%
+Standard Worksheet
+Mix of visual and symbolic, standard difficulty
+Assessment score 80–94%
+Enrichment Worksheet
+Symbolic-heavy, word problems, multi-step, extension concepts
+Assessment score 95%+
+Homework Sheet
+5–7 mixed questions, parent-friendly instructions, answer key separate
+Every completed lesson
+Teacher Report
+Per-student performance summary with concept breakdown and recommendations
+Available in teacher dashboard
+
+17. Accessibility Requirements
+Feature
+Implementation
+Standard
+Text-to-Speech
+All on-screen text readable via TTS; audio icon on every text element
+WCAG 2.1 AA
+Closed Captions
+All narration and character dialogue has real-time synchronized captions
+WCAG 2.1 AA
+Keyboard Navigation
+Full keyboard and switch-access navigation for all interactions
+WCAG 2.1 AA
+Dyslexia Support
+Optional OpenDyslexic font; increased letter spacing; no justified text
+British Dyslexia Association
+Color Accessibility
+All information conveyed through color also conveyed through shape/label
+WCAG 2.1 AA (4.5:1 contrast)
+Reduced Motion
+All animations pausable; simpler animation mode available
+WCAG 2.1 AA
+Language Support
+Interface and narration designed for English-first with i18n architecture for global expansion
+Unicode + RTL-ready
+
+18. Success Metrics
+Metric
+Definition
+Target
+Lesson Completion Rate
+% of started lessons completed through assessment
+> 85%
+Assessment Accuracy
+Average score on first-attempt summative assessments
+> 75% average
+Session Duration
+Average active learning time per session
+12–18 minutes
+Daily Return Rate
+% of active students returning the following day
+> 60%
+Mastery Achievement Rate
+% of students reaching Gold or Diamond on each lesson
+> 70%
+Audio Engagement
+% of sessions with narration enabled (not muted)
+> 90%
+Simulation Completion
+% of students who complete the simulation before advancing
+> 95%
+Worksheet Download Rate
+% of completed lessons resulting in worksheet download
+> 40%
+
+19. Future Roadmap
+Phase
+Timeline
+Features
+Phase 2 — Multiplication Module
+Q3 2026
+Multiplication as equal groups; array models; relationship to division
+Phase 3 — Advanced Division
+Q1 2027
+Remainders; long division introduction; multi-step problems
+Phase 4 — Teacher Dashboard
+Q2 2027
+Class management; assignment tools; progress reporting; curriculum alignment reports
+Phase 5 — Multiplayer Learning
+Q3 2027
+Cooperative missions; class leaderboards; peer challenges
+Phase 6 — AI Tutor
+Q4 2027
+Personalized learning path generation; adaptive narration; knowledge gap prediction
+Phase 7 — Grade Expansion
+2028
+Full Grade 1–4 mathematics curriculum coverage across all number operations
+
+END OF PRODUCT REQUIREMENTS DOCUMENT
+MathQuest Adventures — Division as Equal Sharing — Version 1.0

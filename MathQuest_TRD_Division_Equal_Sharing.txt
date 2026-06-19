@@ -1,0 +1,1193 @@
+
+TECHNICAL REQUIREMENTS DOCUMENT
+MathQuest Adventures: Division as Equal Sharing
+
+Implementation-Level Technical Specification for Engineers, Architects, and QA Teams
+
+Field
+Details
+Document Type
+Technical Requirements Document (TRD)
+Product Name
+MathQuest Adventures
+Module
+Division – Division as Equal Sharing
+Version
+1.0 — Initial Release
+Status
+Implementation-Ready
+Architecture Pattern
+React SPA + Node.js REST API + PostgreSQL
+Hosting Target
+AWS (CloudFront + ECS + RDS)
+Target Devices
+Desktop, Tablet, Mobile, Chromebook
+Browser Support
+Chrome 100+, Firefox 100+, Safari 15+, Edge 100+
+Performance Target
+< 2s initial load, 60fps animations, < 150ms API responses
+Confidentiality
+Internal — Confidential
+
+1. System Architecture Overview
+MathQuest Adventures is built as a modern, cloud-native web application following a decoupled frontend/backend architecture. The system is designed for global scale, low latency, and high availability — with special attention to the performance requirements of real-time animation and audio synchronization on tablet and mobile devices.
+
+1.1 High-Level Architecture
+Layer
+Technology
+Responsibility
+Hosting
+Frontend (SPA)
+React 18 + Vite
+All UI rendering, simulation engine, audio sync, gamification UI
+AWS CloudFront + S3
+State Management
+Zustand + React Query
+Client-side state, server cache, optimistic updates
+Browser (client-side)
+Animation Engine
+Framer Motion + GSAP
+All simulation animations, transitions, celebration effects
+Browser (client-side)
+Simulation Engine
+Custom React hooks + Canvas API
+Drag-and-drop, physics, object distribution logic
+Browser (client-side)
+Audio Engine
+Howler.js
+Narration playback, music, SFX, audio queue management
+Browser (client-side)
+Backend API
+Node.js 20 + Express 5
+Authentication, progress tracking, question generation, worksheets
+AWS ECS (Fargate)
+Database
+PostgreSQL 16 (primary)
+User data, progress, achievements, session data
+AWS RDS (Multi-AZ)
+Cache Layer
+Redis 7
+Session tokens, leaderboard data, generated question cache
+AWS ElastiCache
+File Storage
+AWS S3
+Audio assets, images, generated PDFs, worksheet exports
+AWS S3 + CloudFront
+Analytics
+PostHog (self-hosted)
+Event tracking, engagement metrics, funnel analysis
+AWS ECS
+Monitoring
+Datadog
+APM, error tracking, infrastructure monitoring
+SaaS
+
+1.2 Communication Patterns
+Frontend to Backend: RESTful HTTP/1.1 API over HTTPS. JSON request/response bodies.
+Real-time updates (leaderboards, multiplayer, future): WebSocket via Socket.io (Phase 5).
+CDN-served assets: All static assets (JS, CSS, images, audio) served from CloudFront edge nodes.
+No direct database access from the client — all data flows through the API layer.
+
+2. Technical Stack
+2.1 Frontend Stack
+Technology
+Version
+Purpose
+Rationale
+React
+18.3+
+UI component framework
+Component model ideal for complex simulation state; concurrent features for smooth animations
+Vite
+5.x
+Build tool and dev server
+Fast HMR for developer experience; optimized production builds with code splitting
+TypeScript
+5.x
+Type safety
+Reduces runtime errors in complex simulation logic; essential for team scalability
+Zustand
+4.x
+Global state management
+Lightweight alternative to Redux; ideal for game-state and gamification systems
+React Query
+5.x
+Server state caching
+Automatic background refetch, optimistic updates, cache invalidation for API data
+Framer Motion
+11.x
+UI animations and transitions
+Declarative animation API ideal for educational transitions and drag interactions
+GSAP (GreenSock)
+3.x
+Complex simulation animations
+Best-in-class performance for timeline-based animations; celebration sequences
+Howler.js
+2.x
+Audio management
+Cross-browser audio with sprite support, spatial audio, queue management
+React DnD Kit
+6.x
+Drag-and-drop interactions
+Accessible, performant drag-and-drop with touch support for tablet/mobile
+Tailwind CSS
+3.x
+Utility-first styling
+Rapid UI development; consistent design token system; responsive utilities
+React PDF Renderer
+3.x
+In-browser PDF generation
+Generate printable worksheets without backend round-trips for simple cases
+
+2.2 Backend Stack
+Technology
+Version
+Purpose
+Rationale
+Node.js
+20 LTS
+Runtime environment
+Non-blocking I/O ideal for concurrent student sessions; excellent ecosystem
+Express
+5.x
+HTTP framework
+Minimal, flexible; pairs well with TypeScript and middleware patterns
+TypeScript
+5.x
+Type safety across codebase
+Shared types between frontend and backend; prevents API contract mismatches
+PostgreSQL
+16
+Primary relational database
+Robust ACID compliance for student data; JSON columns for flexible schema evolution
+Redis
+7.x
+Cache and session store
+Sub-millisecond response for leaderboards, token validation, and question caching
+Prisma
+5.x
+ORM and query builder
+Type-safe database access; migrations; excellent PostgreSQL support
+Jest
+29.x
+Testing framework
+Comprehensive unit and integration testing; mocking for simulation logic
+Zod
+3.x
+Runtime validation
+Schema validation for all API inputs; shared with frontend for type consistency
+PDFKit
+0.14.x
+Server-side PDF generation
+Complex worksheet layouts requiring precise control over typography and graphics
+Bull Queue
+4.x
+Background job processing
+PDF generation, batch analytics, email/notification jobs run asynchronously
+
+
+3. React Application Architecture
+3.1 Project Folder Structure
+The project follows a feature-first architecture, grouping related code by domain rather than by file type. This ensures that each feature (simulation, audio, story) can be developed, tested, and iterated independently.
+
+src/
+  components/              # Shared, reusable UI components
+    ui/                    # Primitive UI: Button, Card, Modal, Badge
+    layout/                # AppShell, PageWrapper, NavigationBar
+    feedback/              # LoadingSpinner, ErrorBoundary, Toast
+    accessibility/         # AudioIcon, CaptionOverlay, KeyboardNav
+
+  features/               # Domain-specific feature modules
+    auth/                  # Login, registration, session management
+    dashboard/             # Student home, world map, progress overview
+    story/                 # Cinematic story screens and cutscenes
+    simulation/            # All interactive simulation components
+    guided-learning/       # Narrated concept explanation screens
+    practice/             # Independent practice question system
+    challenge/             # Boss battles, timed challenges, mini-games
+    assessment/            # Adaptive quiz engine and results
+    worksheets/            # PDF worksheet generation and download
+    gamification/          # XP, coins, badges, leaderboard display
+    analytics/             # Event tracking hooks and utilities
+
+  engines/                # Core computational engines
+    audio/                 # Howler.js wrapper, audio queue, sync engine
+    simulation/            # Drag-and-drop physics, distribution logic
+    question-gen/          # Dynamic question generation algorithms
+    adaptive/              # Difficulty scaling and mastery tracking
+    animation/             # GSAP timelines, Framer Motion variants
+
+  store/                  # Zustand global state slices
+    useUserStore.ts        # Authentication, profile, preferences
+    useProgressStore.ts    # Lesson progress, mastery levels
+    useGamificationStore.ts # XP, coins, badges, current level
+    useAudioStore.ts       # Audio state, current narration, queue
+    useSimulationStore.ts  # Active simulation state and history
+
+  hooks/                  # Custom React hooks
+    useDragDrop.ts         # Simulation drag-and-drop abstraction
+    useAudioSync.ts        # Narration-to-animation sync
+    useQuestionGen.ts      # Dynamic question generation hook
+    useAdaptive.ts         # Real-time difficulty adaptation
+    useKeyboardNav.ts      # Accessibility keyboard navigation
+
+  api/                    # API client layer
+    client.ts              # Axios instance with interceptors
+    endpoints/             # Typed API endpoint functions
+    types/                 # Shared TypeScript types (mirrored from backend)
+
+  assets/                 # Static assets
+    audio/                 # Narration, music, SFX (organized by lesson)
+    images/                # Character sprites, world backgrounds, objects
+    fonts/                 # Custom fonts including OpenDyslexic
+
+  utils/                  # Pure utility functions
+    math.ts                # Division calculation utilities
+    validation.ts          # Question answer validation
+    randomization.ts       # Seeded randomization utilities
+    analytics.ts           # Event helper functions
+
+4. UI/UX Architecture
+4.1 Screen Architecture
+Every screen in MathQuest Adventures follows the five-step narration-first pattern: Narration → Visual → Interaction → Reflection → Progress. This is implemented as a shared screen composition pattern that all feature screens inherit.
+
+Screen Type
+Route Pattern
+Key Components
+State Dependencies
+World Map
+/app/worlds
+WorldMapCanvas, MissionNode, CharacterAvatar
+useProgressStore, useGamificationStore
+Story Screen
+/app/lesson/:id/story
+CinematicPlayer, SubtitleOverlay, CharacterSprite
+useAudioStore, story config
+Exploration Screen
+/app/lesson/:id/explore
+ExplorationCanvas, InteractiveObjects, NarratorBubble
+useSimulationStore
+Simulation Screen
+/app/lesson/:id/simulate
+SimulationCanvas, DraggableObject, DropZone, ScorePanel
+useSimulationStore, useAudioStore
+Guided Learning
+/app/lesson/:id/learn
+NarratedSlide, ConceptVisual, VocabHighlight, ProgressDots
+useAudioStore
+Practice Screen
+/app/lesson/:id/practice
+QuestionCard, AnswerOptions, HintSystem, XPCounter
+useQuestionGen, useProgressStore
+Challenge Screen
+/app/lesson/:id/challenge
+BossBattleArena, TimerBar, HeartSystem, DamageAnimation
+useGamificationStore
+Assessment Screen
+/app/lesson/:id/assess
+AdaptiveQuiz, AnswerInput, ProgressIndicator
+useAdaptive, useProgressStore
+Mastery Screen
+/app/lesson/:id/mastery
+StarRating, BadgeReveal, XPAnimation, NextWorldPreview
+useGamificationStore
+Worksheet Screen
+/app/lesson/:id/worksheet
+PDFPreview, PrintButton, DownloadButton
+API: generateWorksheet
+Teacher Dashboard
+/teacher/dashboard
+ClassOverview, StudentGrid, ReportDownload
+Teacher API endpoints
+
+4.2 Responsive Breakpoint System
+Breakpoint
+Min Width
+Target Device
+Layout Adaptations
+mobile
+320px
+iPhone SE, Android phones
+Single column; touch-optimized drag zones; larger hit targets (48px min)
+tablet-sm
+640px
+iPad Mini, small Android tablets
+Optimized simulation canvas sizing; simplified navigation
+tablet
+768px
+iPad, standard Android tablets
+Primary learning experience optimized for this breakpoint
+desktop-sm
+1024px
+Chromebooks, small laptops
+Side-by-side simulation and instruction panels available
+desktop
+1280px+
+Full desktop
+Full experience with enhanced visual detail; optional split-view
+
+
+5. Simulation Engine Design
+5.1 Equal Sharing Simulation Engine
+The simulation engine is the technical heart of MathQuest Adventures. It manages the physical behavior of draggable objects, the logic of distribution validation, the visual representation of groups, and the real-time feedback system.
+
+Core Architecture
+interface SimulationConfig {
+  totalObjects: number;        // Total items to distribute (dividend)
+  groupCount: number;          // Number of groups (divisor)
+  objectType: ObjectType;      // gems | coins | fruit | toys | animals
+  groupType: GroupType;        // chests | plates | buckets | bags
+  distributeMode: 'share' | 'group'; // One-to-one sharing vs group creation
+  allowRemainder: boolean;     // Whether remainder is valid outcome
+  hintThreshold: number;       // Errors before hint triggers (default: 2)
+}
+
+interface SimulationState {
+  objects: SimObject[];        // All draggable objects with position/group assignment
+  groups: SimGroup[];          // All drop zones with their contents
+  isDragging: boolean;         // Currently dragging flag
+  activeObjectId: string | null;
+  errorCount: number;          // For hint threshold tracking
+  isComplete: boolean;         // All objects distributed equally
+  remainder: number;           // Objects that couldn't be distributed equally
+}
+
+Distribution Validation Logic
+function validateDistribution(groups: SimGroup[]): ValidationResult {
+  const counts = groups.map(g => g.objects.length);
+  const isEqual = counts.every(c => c === counts[0]);
+  const allPlaced = counts.reduce((a, b) => a + b, 0) === totalObjects;
+  return {
+    isComplete: isEqual && allPlaced,
+    isEqual,
+    allPlaced,
+    remainder: totalObjects - counts.reduce((a,b) => a+b, 0),
+    quotient: isEqual ? counts[0] : null
+  };
+}
+
+5.2 Drag-and-Drop System
+Built on React DnD Kit with custom physics overlay for smooth touch interactions. Key design decisions:
+Touch-first: All drag interactions work with touch events. Mouse events are treated as aliases.
+Collision detection: Uses bounding box intersection with a configurable threshold for drop zone detection on mobile.
+Visual feedback: Objects emit a 'ghost' trail during drag; drop zones highlight on proximity; invalid drops trigger shake animation.
+Accessibility: Keyboard users can select an object with Space/Enter and then select a destination group with arrow keys.
+Performance: All drag calculations run in a requestAnimationFrame loop outside React's render cycle to guarantee 60fps.
+
+5.3 Animation System
+Two animation systems operate in coordination:
+
+Framer Motion — UI Layer
+Page transitions, component mount/unmount, narration bubble appearances
+Progress bar fills, XP counter animations, star award reveals
+Character emotion expressions (idle, happy, sad, excited)
+
+GSAP — Simulation and Celebration Layer
+Object distribution animations (smooth arc paths from source to group)
+Group 'pop' animations on receiving objects
+Celebration sequences (confetti burst, character dance, badge reveal)
+Boss battle damage animations, heart loss effects
+Timeline-based synchronization with audio events (GSAP Timeline matched to Howler.js audio timing)
+
+5.4 State Management for Simulations
+// Zustand store for simulation state
+const useSimulationStore = create<SimulationStore>((set, get) => ({
+  config: null,
+  state: initialSimulationState,
+  history: [],              // For undo support
+
+  placeObject: (objectId, groupId) => {
+    const newState = computeNewState(get().state, objectId, groupId);
+    set(s => ({ state: newState, history: [...s.history, s.state] }));
+    if (validateDistribution(newState.groups).isComplete) {
+      get().triggerCompletion();
+    }
+  },
+  undoLastMove: () => {
+    const { history } = get();
+    if (history.length > 0) {
+      set({ state: history[history.length - 1], history: history.slice(0, -1) });
+    }
+  },
+  triggerCompletion: () => {
+    audioEngine.playEvent('simulation_complete');
+    animationEngine.playCelebration();
+    progressEngine.recordSimulationComplete();
+  }
+}));
+
+
+6. Audio Synchronization Engine
+6.1 Architecture Overview
+The audio engine is a singleton service that manages all audio playback, queuing, synchronization with animations, and subtitle rendering. It wraps Howler.js with a higher-level API designed specifically for educational narration.
+
+6.2 Narration Timing System
+interface NarrationTrack {
+  id: string;               // Unique narration identifier
+  audioFile: string;         // Path to MP3/WebM file
+  duration: number;          // Precise duration in milliseconds
+  subtitles: SubtitleCue[];  // Timed subtitle segments
+  animationTriggers: AudioTrigger[]; // Events to fire at timestamps
+  onComplete?: () => void;   // Callback when narration finishes
+}
+
+interface SubtitleCue {
+  startMs: number;           // Start time in milliseconds
+  endMs: number;             // End time in milliseconds
+  text: string;              // Subtitle text to display
+  characterId?: string;      // If character dialogue, identifies speaker
+}
+
+interface AudioTrigger {
+  atMs: number;              // Timestamp to fire event
+  eventType: 'show_visual' | 'animate' | 'highlight' | 'advance';
+  targetId: string;          // ID of element to animate/show
+  payload?: Record<string, unknown>;
+}
+
+6.3 Audio Queue Manager
+All narration is managed through a queue to prevent overlap and enable natural conversation flow between narrator and characters:
+class AudioQueueManager {
+  private queue: NarrationTrack[] = [];
+  private isPlaying = false;
+
+  enqueue(track: NarrationTrack, priority: 'normal' | 'interrupt' = 'normal') {
+    if (priority === 'interrupt') {
+      this.stopCurrent();
+      this.queue.unshift(track);
+    } else {
+      this.queue.push(track);
+    }
+    if (!this.isPlaying) this.playNext();
+  }
+}
+
+6.4 Audio Asset Pipeline
+Asset Type
+Format
+Bitrate
+Naming Convention
+Storage Location
+Narration
+MP3 + WebM fallback
+128kbps
+narration_{lessonId}_{screenId}_{segment}.mp3
+S3: /audio/narration/
+Character Dialogue
+MP3 + WebM
+128kbps
+char_{characterId}_{emotionId}_{lineId}.mp3
+S3: /audio/characters/
+Background Music
+MP3 + WebM
+128kbps
+music_{worldId}_{layerName}.mp3
+S3: /audio/music/
+Sound Effects
+MP3
+96kbps
+sfx_{actionName}_{variant}.mp3
+S3: /audio/sfx/
+Celebration Jingles
+MP3
+128kbps
+jingle_{achievementType}.mp3
+S3: /audio/jingles/
+
+7. Random Question Generation Engine
+7.1 Algorithm Design
+The question generation engine produces mathematically valid, contextually appropriate, and pedagogically sequenced problems without any hardcoded question bank. Every call to the engine produces a unique question.
+
+Core Generator
+interface QuestionGeneratorConfig {
+  topic: 'equal_sharing' | 'division_sentence' | 'visual_division' | 'word_problem';
+  difficulty: 1 | 2 | 3 | 4 | 5;   // 1=easiest, 5=hardest
+  allowedDivisors: number[];          // e.g., [2, 3, 4, 5]
+  allowRemainder: boolean;
+  contextPool: ContextTheme[];        // Story-aligned contexts
+  antiRepetition: RecentQuestions;    // Last 5 questions to avoid repeats
+}
+
+function generateQuestion(config: QuestionGeneratorConfig): Question {
+  const divisor = selectDivisor(config.allowedDivisors, config.difficulty);
+  const quotient = selectQuotient(config.difficulty);
+  const dividend = divisor * quotient + (config.allowRemainder ? selectRemainder() : 0);
+  const context = selectContext(config.contextPool, config.antiRepetition);
+  return buildQuestion(config.topic, dividend, divisor, quotient, context);
+}
+
+7.2 Difficulty Scaling
+Level
+Divisor Range
+Dividend Range
+Remainders
+Question Types Available
+Level 1
+2 only
+2–10 (÷2 only)
+Never
+Visual sharing, simple word problems
+Level 2
+2–3
+4–15
+Never
+Visual, word problems, simple fill-in
+Level 3
+2–4
+6–20
+Never
+All types including division sentence
+Level 4
+2–5
+10–25
+Optional (introduced)
+All types including remainder problems
+Level 5
+2–5
+10–30
+Included
+All types + two-step problems + formal notation
+
+7.3 Anti-Repetition Logic
+class AntiRepetitionFilter {
+  private recentQuestions: Question[] = [];
+  private readonly windowSize = 5;
+
+  isRepeat(candidate: Question): boolean {
+    return this.recentQuestions.some(q =>
+      q.dividend === candidate.dividend &&
+      q.divisor === candidate.divisor &&
+      q.context.theme === candidate.context.theme
+    );
+  }
+
+  record(question: Question): void {
+    this.recentQuestions.push(question);
+    if (this.recentQuestions.length > this.windowSize) {
+      this.recentQuestions.shift();
+    }
+  }
+}
+
+7.4 Adaptive Difficulty Logic
+class AdaptiveDifficultyEngine {
+  private accuracyWindow: boolean[] = []; // Last N answers
+  private currentDifficulty: 1 | 2 | 3 | 4 | 5 = 2;
+  private readonly WINDOW_SIZE = 3;
+  private readonly INCREASE_THRESHOLD = 0.9; // 90% accuracy
+  private readonly DECREASE_THRESHOLD = 0.6; // 60% accuracy
+
+  recordAnswer(isCorrect: boolean): void {
+    this.accuracyWindow.push(isCorrect);
+    if (this.accuracyWindow.length > this.WINDOW_SIZE) this.accuracyWindow.shift();
+    if (this.accuracyWindow.length === this.WINDOW_SIZE) this.adjustDifficulty();
+  }
+
+  private adjustDifficulty(): void {
+    const accuracy = this.accuracyWindow.filter(Boolean).length / this.WINDOW_SIZE;
+    if (accuracy >= this.INCREASE_THRESHOLD && this.currentDifficulty < 5) {
+      this.currentDifficulty++;
+    } else if (accuracy <= this.DECREASE_THRESHOLD && this.currentDifficulty > 1) {
+      this.currentDifficulty--;
+    }
+  }
+}
+
+
+8. Gamification Engine
+8.1 XP System
+Action
+Base XP
+Multiplier Conditions
+Max XP
+Correct answer (first attempt)
+10 XP
+Streak bonus: +2 XP per consecutive correct
+40 XP
+Correct answer (second attempt)
+5 XP
+No multiplier
+5 XP
+Simulation completion
+50 XP
++25 XP if completed with 0 errors
+75 XP
+Practice stage completion
+30 XP
++15 XP if 100% accuracy
+45 XP
+Assessment completion
+20 XP per question
+Scaled by accuracy
+200 XP
+Boss Battle victory
+100 XP
++50 XP if no hearts lost
+150 XP
+Daily login
+15 XP
++5 per consecutive day (max +35)
+50 XP
+Mission completion (Gold)
+200 XP
++100 XP for Diamond
+300 XP
+
+8.2 Level Progression Formula
+// XP required to reach level N from level N-1:
+function xpForLevel(level: number): number {
+  return Math.floor(100 * Math.pow(level, 1.5));
+}
+// Level 1: 100 XP | Level 2: 283 XP | Level 5: 1118 XP | Level 10: 3162 XP
+
+8.3 Badge System
+Badge ID
+Badge Name
+Trigger Condition
+Rarity
+first_share
+First Sharer
+Complete first simulation
+Common
+perfect_sim
+Perfect Distributor
+Complete simulation with 0 errors
+Uncommon
+boss_slayer
+Boss Slayer
+Win first Boss Battle
+Uncommon
+perfect_battle
+Flawless Fighter
+Win Boss Battle without losing a heart
+Rare
+speed_demon
+Speed Demon
+Complete timed challenge in top 25% of time
+Rare
+streak_7
+7-Day Scholar
+Log in 7 consecutive days
+Uncommon
+diamond_master
+Diamond Master
+Achieve Diamond mastery on any lesson
+Rare
+world_complete
+World Explorer
+Complete all missions in a world
+Epic
+perfect_world
+Perfect World
+3 stars on every mission in a world
+Legendary
+vocabulary_ace
+Word Wizard
+Score 100% on all vocabulary activities
+Rare
+
+8.4 Leaderboard Implementation
+// Redis sorted set for weekly XP leaderboard
+// Key: leaderboard:weekly:{YYYY-WW}:{classId}
+// Score: XP earned this week
+// Member: userId
+
+async function recordWeeklyXP(userId: string, classId: string, xp: number) {
+  const key = `leaderboard:weekly:${getWeekKey()}:${classId}`;
+  await redis.zincrby(key, xp, userId);
+  await redis.expire(key, 7 * 24 * 60 * 60 * 2); // 2 weeks TTL
+}
+
+9. Database Schema
+9.1 Core Tables
+-- Users table
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email VARCHAR(255) UNIQUE,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  display_name VARCHAR(100),
+  role VARCHAR(20) DEFAULT 'student', -- student | teacher | parent | admin
+  avatar_id VARCHAR(50) DEFAULT 'liam',
+  language_code VARCHAR(10) DEFAULT 'en',
+  accessibility_prefs JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  last_active_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Lesson progress tracking
+CREATE TABLE lesson_progress (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id VARCHAR(100) NOT NULL,
+  stage VARCHAR(50) NOT NULL, -- story|explore|simulate|learn|practice|challenge|assess|mastery
+  status VARCHAR(20) DEFAULT 'not_started', -- not_started|in_progress|completed
+  stars_earned SMALLINT DEFAULT 0,
+  mastery_level VARCHAR(20), -- emerging|developing|proficient|mastery
+  attempts INTEGER DEFAULT 0,
+  best_score DECIMAL(5,2),
+  time_spent_seconds INTEGER DEFAULT 0,
+  completed_at TIMESTAMPTZ,
+  UNIQUE(user_id, lesson_id, stage)
+);
+
+-- Gamification ledger
+CREATE TABLE gamification_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  event_type VARCHAR(50) NOT NULL,
+  xp_delta INTEGER DEFAULT 0,
+  coins_delta INTEGER DEFAULT 0,
+  lesson_id VARCHAR(100),
+  metadata JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Session analytics
+CREATE TABLE session_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id),
+  session_id UUID NOT NULL,
+  event_type VARCHAR(100) NOT NULL,
+  event_payload JSONB,
+  lesson_id VARCHAR(100),
+  question_id VARCHAR(100),
+  is_correct BOOLEAN,
+  time_to_answer_ms INTEGER,
+  hint_used BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+
+10. Backend API Design
+10.1 API Conventions
+Base URL: https://api.mathquest.io/v1
+Authentication: JWT Bearer tokens (15-minute access tokens + 30-day refresh tokens)
+Response format: JSON with envelope { data, meta, error }
+Error format: { error: { code, message, details } }
+Rate limiting: 100 requests/minute per authenticated user; 10/minute for unauthenticated
+
+10.2 Core API Endpoints
+Method
+Endpoint
+Description
+Auth Required
+POST
+/auth/register
+Register new student/teacher account
+No
+POST
+/auth/login
+Login and receive token pair
+No
+POST
+/auth/refresh
+Refresh access token
+Refresh token
+GET
+/users/me
+Get current user profile and settings
+Yes
+PATCH
+/users/me
+Update profile, accessibility preferences
+Yes
+GET
+/lessons
+List all available lessons with user progress
+Yes
+GET
+/lessons/:id
+Get full lesson configuration
+Yes
+POST
+/progress/stage
+Record stage completion and award XP
+Yes
+GET
+/progress/lesson/:id
+Get detailed progress for a lesson
+Yes
+POST
+/questions/generate
+Generate a set of questions for practice
+Yes
+POST
+/assessment/submit
+Submit assessment answers and get results
+Yes
+GET
+/gamification/profile
+Get XP, level, coins, badges
+Yes
+GET
+/gamification/leaderboard
+Get class or global leaderboard
+Yes
+POST
+/worksheets/generate
+Generate and return worksheet PDF
+Yes
+GET
+/analytics/student/:id
+Get student analytics (teacher only)
+Teacher
+GET
+/analytics/class/:id
+Get class analytics summary (teacher only)
+Teacher
+
+11. Worksheet Generation System
+11.1 Architecture
+Worksheet generation is a backend service using PDFKit. Worksheets are generated asynchronously using Bull Queue and stored in S3. A signed URL is returned to the client for download.
+
+11.2 Generation Flow
+Client calls POST /worksheets/generate with { userId, lessonId, type }
+API validates request and enqueues job to Bull Queue
+Worker picks up job, fetches student performance data from PostgreSQL
+Worker selects appropriate template based on mastery level
+Question generator creates unique problems for the worksheet
+PDFKit renders the worksheet with story character graphics
+Generated PDF is uploaded to S3 at /worksheets/{userId}/{lessonId}/{timestamp}.pdf
+Signed URL (expires in 24h) is returned to client
+Separate answer key PDF generated and stored for teacher download
+
+11.3 Worksheet Layout Specification
+Section
+Content
+Scaffolded Variant
+Enrichment Variant
+Header
+MathQuest logo, student name, date, lesson title
+Same
+Same
+Learning Objective
+Child-friendly statement of what was learned
+Same
+Same
+Section 1: Visual Sharing
+4 sharing diagrams to complete
+Groups pre-drawn, count only
+No groups drawn, full setup
+Section 2: Division Sentences
+Fill-in-the-blank division equations
+One blank per equation
+Two or three blanks per equation
+Section 3: Word Problems
+2–3 story-context problems
+With illustrations, guided format
+Without illustrations, open format
+Section 4: Challenge
+One enrichment problem
+Optional/starred
+Required, multi-step
+Answer Key
+Separate page, teacher-only download
+All answers with steps shown
+All answers with steps shown
+
+12. Analytics System
+12.1 Event Taxonomy
+Event Category
+Event Name
+Key Properties
+Purpose
+Session
+session_start
+userId, deviceType, sessionId
+Engagement baseline
+Session
+session_end
+sessionId, durationSeconds, lessonsAttempted
+Session quality
+Navigation
+screen_viewed
+screenType, lessonId, timeOnScreen
+Content engagement
+Simulation
+simulation_started
+lessonId, config
+Feature usage
+Simulation
+object_placed
+objectId, groupId, isCorrectGroup, attemptNumber
+Error analysis
+Simulation
+simulation_complete
+errorCount, durationMs, hintCount
+Mastery signal
+Question
+question_shown
+questionId, topic, difficulty, dividend, divisor
+Content analysis
+Question
+answer_submitted
+questionId, isCorrect, timeToAnswerMs, hintUsed
+Learning signal
+Audio
+narration_started
+narrationId, screenType
+Audio engagement
+Audio
+narration_skipped
+narrationId, atMs
+Content pacing
+Gamification
+xp_earned
+amount, source, totalXP
+Engagement analysis
+Gamification
+badge_earned
+badgeId, trigger
+Achievement analysis
+Assessment
+assessment_complete
+lessonId, score, masteryLevel, adaptiveHistory
+Learning outcomes
+
+12.2 Computed Metrics
+Metric Name
+Formula
+Update Frequency
+Lesson Completion Rate
+completed_lessons / started_lessons
+Real-time
+First-Attempt Accuracy
+correct_first_attempt / total_questions
+Per session
+Average Session Duration
+SUM(session_durations) / session_count (30-day rolling)
+Daily
+Knowledge Retention Score
+Accuracy on second attempt of same lesson (7+ days later)
+On-event
+Audio Engagement Rate
+sessions_with_audio_on / total_sessions
+Daily
+Hint Usage Rate
+questions_with_hint / total_questions
+Per session
+Simulation Error Rate
+total_errors / total_simulations
+Per session
+Mastery Velocity
+Average questions to reach mastery threshold per concept
+Daily
+
+
+13. Performance Requirements
+Metric
+Target
+Measurement Method
+Priority
+Initial Page Load (FCP)
+< 1.5 seconds on 4G
+Lighthouse, RUM
+Critical
+Time to Interactive
+< 2.5 seconds on 4G
+Lighthouse, RUM
+Critical
+Animation Frame Rate
+60fps sustained on tablet
+Chrome DevTools
+Critical
+Drag-and-Drop Latency
+< 16ms (1 frame)
+requestAnimationFrame timing
+Critical
+Audio Start Latency
+< 150ms from trigger to playback
+Howler.js events
+High
+Narration Subtitle Sync
+< 50ms offset from audio
+Manual QA + automated tests
+High
+Question Generation Time
+< 50ms client-side
+Performance.mark()
+High
+API Response Time (p99)
+< 200ms for all standard endpoints
+Datadog APM
+High
+Worksheet Generation
+< 10 seconds end-to-end
+Bull Queue metrics
+Medium
+PDF Download Time
+< 3 seconds for signed URL return
+API metrics
+Medium
+Offline Resilience
+Core practice works for 30 min offline (cached)
+Service worker
+Medium
+
+14. Security Requirements
+14.1 Authentication and Authorization
+JWT-based authentication with short-lived access tokens (15 min) and secure HttpOnly refresh token cookies (30 days).
+Role-based access control (RBAC) enforced at API middleware layer. Roles: student, parent, teacher, admin.
+Student accounts linked to teacher class codes or parent email verification before activation.
+All API endpoints require authentication except /auth/* — no anonymous data access.
+
+14.2 Student Data Protection
+COPPA Compliance: No personal information collected from students under 13 without verifiable parental consent. Minimum required data: display name, grade level, class code.
+GDPR Compliance: EU student data stored in AWS EU-West regions. Right to deletion implemented.
+FERPA Alignment: Student educational records accessible only to the student, their teacher, and their parent/guardian.
+No behavioral advertising: Zero user data shared with advertising networks or third parties for marketing purposes.
+No social features between students without teacher/parent enablement.
+
+14.3 API Security
+All API endpoints served over HTTPS/TLS 1.3 only. HTTP redirects to HTTPS.
+Input validation via Zod schemas on all API endpoints. No raw string interpolation in SQL (Prisma ORM).
+Rate limiting: 100 req/min per authenticated user, 10 req/min per IP for auth endpoints.
+CORS configured to allow only verified frontend origins.
+Content Security Policy headers enforced to prevent XSS. No inline scripts in production.
+Dependency scanning via npm audit and Snyk in CI/CD pipeline.
+
+15. Deployment Architecture
+15.1 Infrastructure Overview
+Component
+Service
+Configuration
+Scaling
+Frontend
+AWS S3 + CloudFront
+S3 static hosting; CloudFront global distribution; edge caching for all assets
+Auto-scales via CDN edge nodes
+Backend API
+AWS ECS (Fargate)
+Docker containers; 2 tasks minimum; auto-scaling on CPU/memory
+ECS auto-scaling 2–20 tasks
+Database
+AWS RDS PostgreSQL
+db.t4g.medium; Multi-AZ; automated backups (7 days); read replica for analytics
+Vertical scaling + read replicas
+Cache
+AWS ElastiCache Redis
+cache.t4g.small; cluster mode disabled (single node initially)
+Upgrade to cluster on scale
+File Storage
+AWS S3
+Separate bucket for audio, images, PDFs; CloudFront distribution
+Unlimited; pay-per-use
+Queue
+AWS SQS or Bull+Redis
+FIFO queue for worksheet generation jobs
+Scales with worker count
+Monitoring
+Datadog
+APM, infrastructure metrics, log aggregation, custom dashboards
+SaaS; no self-scaling needed
+CI/CD
+GitHub Actions
+Test → Build → Push to ECR → Deploy to ECS on merge to main
+Parallel jobs on GitHub
+
+15.2 CI/CD Pipeline
+# GitHub Actions pipeline (simplified)
+on: push to main | pull_request
+
+jobs:
+  test:
+    - npm run typecheck
+    - npm run lint
+    - npm run test (Jest unit + integration)
+    - npm run test:e2e (Playwright critical paths)
+
+  build:
+    - npm run build (Vite production build)
+    - docker build backend image
+    - Push images to AWS ECR
+
+  deploy (main only):
+    - Update ECS service with new backend image
+    - Sync frontend build to S3
+    - Invalidate CloudFront cache
+    - Run smoke tests against production
+    - Notify Slack on success/failure
+
+16. Development Milestones
+Phase
+Duration
+Deliverables
+Definition of Done
+Phase 0 — Foundation
+Weeks 1–3
+Project setup, design system, authentication, CI/CD pipeline
+Auth flow working; CI/CD green; design tokens defined
+Phase 1 — Core Simulation
+Weeks 4–8
+Simulation engine, drag-and-drop, 2 complete simulations (sharing + grouping)
+Both simulations pass on all target devices at 60fps
+Phase 2 — Audio System
+Weeks 6–10
+Howler.js integration, narration sync, subtitle system, first 5 lessons fully narrated
+All narration synced; subtitles accurate; offline resilience tested
+Phase 3 — Learning Flow
+Weeks 9–13
+Story screens, guided learning, practice system, question generator
+Full lesson flow: Story → Simulation → Practice completable
+Phase 4 — Gamification
+Weeks 12–16
+XP, coins, badges, leaderboard, world map, character progression
+All gamification elements functional; data persists across sessions
+Phase 5 — Assessment + Worksheets
+Weeks 15–18
+Adaptive quiz engine, mastery tracking, PDF worksheet generation
+Adaptive difficulty verified by QA; worksheets print correctly
+MVP Launch
+Week 18
+Worlds 1–2 complete; all core features functional; 100 beta students
+Beta completion rate > 80%; no P0 bugs in production
+Phase 6 — Polish + Scale
+Weeks 19–24
+Worlds 3–4, teacher dashboard, accessibility audit, performance optimization
+Lighthouse score > 90; WCAG 2.1 AA certified; load tested to 10K concurrent
+Beta
+Week 24
+Full 4-world module complete; teacher dashboard live; public beta
+500 active students; NPS > 60; 0 critical security issues
+Production v1.0
+Week 30
+Performance hardened; all accessibility features; internationalization architecture
+99.9% uptime SLA; all success metrics at target; App Store submission ready
+
+17. Testing Strategy
+17.1 Testing Pyramid
+Test Type
+Tool
+Coverage Target
+Key Areas
+Unit Tests
+Jest + React Testing Library
+> 80% statement coverage
+Question generator, simulation logic, adaptive engine, API utilities
+Integration Tests
+Jest + Supertest
+All API endpoints
+Auth flows, progress recording, question generation, worksheet jobs
+Component Tests
+React Testing Library + MSW
+All simulation components
+Drag-drop interactions, audio sync, accessibility keyboard nav
+E2E Tests
+Playwright
+Critical user journeys
+Full lesson flow, gamification, worksheet download, teacher dashboard
+Performance Tests
+Lighthouse CI + k6
+P95 latency targets
+Load testing API, animation benchmarks on target devices
+Accessibility Tests
+axe-core + manual
+WCAG 2.1 AA
+Screen reader compatibility, keyboard navigation, color contrast
+Cross-device Tests
+BrowserStack
+8 device/browser combos
+iPad Safari, Android Chrome, Chromebook, desktop Chrome/Firefox/Edge
+
+END OF TECHNICAL REQUIREMENTS DOCUMENT
+MathQuest Adventures — Division as Equal Sharing — TRD Version 1.0
