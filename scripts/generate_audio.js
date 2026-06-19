@@ -1,11 +1,27 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
 
+const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Load API key from .env.local (never committed to git)
+const envPath = path.join(__dirname, '../.env.local');
+if (fs.existsSync(envPath)) {
+  const envContent = fs.readFileSync(envPath, 'utf8');
+  envContent.split('\n').forEach(line => {
+    const [key, ...val] = line.split('=');
+    if (key && val.length) process.env[key.trim()] = val.join('=').trim();
+  });
+}
+
 // ── API Configuration ────────────────────────────────────────────────────────
-const API_KEY  = 'sk_7ef27dccb32144843f8ee5068dfd4223a85326c56c14b00a';
+const API_KEY  = process.env.VITE_ELEVENLABS_API_KEY;
+if (!API_KEY) {
+  console.error('❌ Missing VITE_ELEVENLABS_API_KEY in .env.local');
+  process.exit(1);
+}
 const VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2'; // Alice
 const MODEL_ID = 'eleven_multilingual_v2';
 
