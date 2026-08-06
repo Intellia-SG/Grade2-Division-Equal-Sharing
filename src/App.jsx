@@ -53,11 +53,6 @@ export default function App() {
     <>
       <FloatingNumbers />
       <div className="app-container">
-        {/* Audio Toggle */}
-        <button className="audio-toggle-btn" onClick={toggleAudio} title={audioEnabled ? 'Mute' : 'Unmute'}>
-          {audioEnabled ? '🔊' : '🔇'}
-        </button>
-
         {/* Home Button */}
         {showJourney && (
           <button className="home-btn" onClick={goHome}>
@@ -87,8 +82,12 @@ export default function App() {
           </div>
         )}
 
-        {/* Phase Content — fills all remaining height */}
-        <div className="phase-content">
+        {/* Phase Content Container — Inner rectangle with speaker button at top-right */}
+        <div className="phase-content" style={{ position: 'relative', width: '100%', maxWidth: '820px', margin: '0 auto' }}>
+          {/* Audio Toggle Button right near inner rectangle top-right corner */}
+          <button className="audio-toggle-btn" onClick={toggleAudio} title={audioEnabled ? 'Mute' : 'Unmute'}>
+            {audioEnabled ? '🔊' : '🔇'}
+          </button>
           {phase === 'intro' && (
             <IntroScreen
               onStart={() => setPhase('wonder')}

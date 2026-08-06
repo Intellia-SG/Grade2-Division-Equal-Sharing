@@ -161,6 +161,11 @@ export const sounds = {
   badge:   () => { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => playTone(f, 200), i * 150)); },
   click:   () =>   playTone(440, 80),
   streak:  () => { playTone(880, 100); setTimeout(() => playTone(1100, 150), 100); },
+  blockSplit: () => { [400, 600, 800, 1000, 1200].forEach((f, i) => setTimeout(() => playTone(f, 80), i * 40)); },
+  fanfare: () => { [523, 659, 784, 1047, 1318].forEach((f, i) => setTimeout(() => playTone(f, 150), i * 100)); },
+  treasureOpen: () => { [440, 554, 659, 880, 1108, 1318].forEach((f, i) => setTimeout(() => playTone(f, 160), i * 70)); },
+  xpGain: () => { [587, 880, 1174].forEach((f, i) => setTimeout(() => playTone(f, 100), i * 60)); },
+  snap: () => { playTone(600, 60); setTimeout(() => playTone(1200, 60), 60); },
 };
 
 // Legacy compat
