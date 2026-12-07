@@ -6,7 +6,7 @@ const JOURNEY_PHASES = [
   { icon: '🔍', label: 'Wonder', desc: 'An equal sharing mystery!' },
   { icon: '📖', label: 'Story', desc: 'Meet the Equal Explorers' },
   { icon: '🧪', label: 'Simulate', desc: 'Distribute items equally' },
-  { icon: '🎮', label: 'Play', desc: 'Four gamified worlds' },
+  { icon: '🎮', label: 'Practice', desc: 'Four gamified worlds' },
   { icon: '📓', label: 'Reflect', desc: "Review what you've learned" },
 ];
 
