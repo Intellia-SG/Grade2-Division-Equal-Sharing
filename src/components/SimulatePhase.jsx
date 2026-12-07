@@ -167,25 +167,30 @@ function Station1({ audioEnabled, onNext }) {
                className={`group-circle ${done ? 'complete' : pool > 0 ? 'highlight' : 'error'}`}
                onClick={() => handleAddToGroup(gi)}
                style={{
-                 width: 110,
-                 height: 110,
+                 minWidth: 116,
+                 width: 'auto',
+                 maxWidth: 180,
+                 minHeight: 116,
+                 height: 'auto',
                  borderRadius: 16,
                  border: done ? '2px solid var(--green)' : pool > 0 ? '2px solid var(--gold)' : '2px solid rgba(255,255,255,0.15)',
                  display: 'flex',
                  flexDirection: 'column',
                  justifyContent: 'space-between',
+                 alignItems: 'center',
+                 gap: 8,
                  padding: 10,
                  cursor: pool > 0 ? 'pointer' : 'default',
                  background: 'rgba(255,255,255,0.06)',
                  boxShadow: pool > 0 ? '0 0 14px rgba(255, 193, 7, 0.3)' : 'none',
                  transition: 'all 0.2s ease',
                }}>
-            <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center', alignContent: 'flex-start', flex: 1 }}>
               {Array(count).fill(0).map((_, i) => (
-                <span key={i} style={{ fontSize: '1.2rem', animation: 'dotCountUp 0.3s ease' }}>{currentRound.emoji}</span>
+                <span key={i} style={{ fontSize: '1.2rem', lineHeight: 1.2, animation: 'dotCountUp 0.3s ease' }}>{currentRound.emoji}</span>
               ))}
             </div>
-            <div className="group-circle-counter" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
+            <div className="group-circle-counter">
               {currentRound.containerName} {gi + 1}: {count}
             </div>
           </div>

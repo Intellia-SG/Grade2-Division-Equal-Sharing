@@ -35,6 +35,11 @@ export default function App() {
     setPlayStats(null);
   }, []);
 
+  const goToPhase = useCallback((targetPhase) => {
+    stopNarration();
+    setPhase(targetPhase);
+  }, []);
+
   const restart = useCallback(() => {
     stopNarration();
     setPhase('wonder');
@@ -69,10 +74,14 @@ export default function App() {
               const isCompleted = phaseIndex > stepPhaseIndex;
               return (
                 <div key={i} className="journey-step-wrapper" style={{ display: 'flex', alignItems: 'center' }}>
-                  <div className={`journey-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}>
+                  <button
+                    type="button"
+                    className={`journey-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}
+                    onClick={() => goToPhase(PHASES[stepPhaseIndex])}
+                  >
                     <div className="journey-step-dot">{isCompleted ? '✓' : item.icon}</div>
                     <div className="journey-step-label">{item.label}</div>
-                  </div>
+                  </button>
                   {i < JOURNEY_ITEMS.length - 1 && (
                     <div className={`journey-connector ${phaseIndex > stepPhaseIndex ? 'filled' : ''}`} />
                   )}

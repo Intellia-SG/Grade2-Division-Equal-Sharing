@@ -10,7 +10,7 @@ let playId       = 0;
 
 // Loaded asynchronously once the module resolves
 let audioMap = {};
-import('./audioMap.js')
+const audioMapReady = import('./audioMap.js')
   .then(m => { audioMap = m.audioMap || {}; })
   .catch(() => { /* audioMap.js not yet generated */ });
 
@@ -18,6 +18,8 @@ import('./audioMap.js')
 export function speak(text, enabled = true) {
   return new Promise(async (resolve) => {
     if (!enabled || !text?.trim()) { resolve(); return; }
+
+    await audioMapReady;
 
     playId++;
     const currentPlayId = playId;

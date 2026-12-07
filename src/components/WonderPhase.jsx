@@ -36,10 +36,12 @@ const WONDER_QUESTIONS = [
 ];
 
 export default function WonderPhase({ onComplete, audioEnabled }) {
-  const [wonder] = useState(() => WONDER_QUESTIONS[Math.floor(Math.random() * WONDER_QUESTIONS.length)]);
+  const wonder = WONDER_QUESTIONS[0];
   const [stage, setStage] = useState(0);
   const [particles, setParticles] = useState([]);
+  const [isDiscovering, setIsDiscovering] = useState(false);
   const narrationRef = useRef(null);
+  const discoverTimerRef = useRef(null);
 
   useEffect(() => {
     const p = Array.from({ length: 20 }, (_, i) => ({
@@ -61,28 +63,50 @@ export default function WonderPhase({ onComplete, audioEnabled }) {
   }, []);
 
   useEffect(() => {
-    if (stage === 1 && audioEnabled) {
+    if (!audioEnabled) return;
+    const timer = setTimeout(() => {
       narrationRef.current = narrate(
         wonderNarration(wonder.question, wonder.subtext),
         true
       );
-    }
+    }, 300);
     return () => {
+      clearTimeout(timer);
       narrationRef.current?.cancel();
     };
-  }, [stage, wonder.question, wonder.subtext, audioEnabled]);
+  }, [wonder.question, wonder.subtext, audioEnabled]);
+
+  useEffect(() => {
+    return () => {
+      if (discoverTimerRef.current) clearTimeout(discoverTimerRef.current);
+    };
+  }, []);
 
   const handleDiscover = useCallback(() => {
+    if (isDiscovering) return;
+    setIsDiscovering(true);
     narrationRef.current?.cancel();
     stopNarration();
+
+    let completed = false;
+    const finish = () => {
+      if (completed) return;
+      completed = true;
+      if (discoverTimerRef.current) {
+        clearTimeout(discoverTimerRef.current);
+        discoverTimerRef.current = null;
+      }
+      onComplete();
+    };
+
     if (audioEnabled) {
       const n = narrate(wonderDiscoverNarration(), true);
-      n.promise.then(() => onComplete());
-      setTimeout(() => onComplete(), 2000);
+      n.promise.then(finish);
+      discoverTimerRef.current = setTimeout(finish, 5000);
     } else {
-      setTimeout(() => onComplete(), 600);
+      discoverTimerRef.current = setTimeout(finish, 600);
     }
-  }, [onComplete, audioEnabled]);
+  }, [isDiscovering, onComplete, audioEnabled]);
 
   return (
     <div className="wonder-phase">
@@ -109,7 +133,7 @@ export default function WonderPhase({ onComplete, audioEnabled }) {
           <h2 className="wonder-question-text">{wonder.question}</h2>
           <p className="wonder-subtext">{wonder.subtext}</p>
         </div>
-        <button className={`btn btn-wonder ${stage >= 2 ? 'visible' : ''}`} onClick={handleDiscover} id="discover-btn">
+        <button className={`btn btn-wonder ${stage >= 2 ? 'visible' : ''}`} onClick={handleDiscover} disabled={isDiscovering} id="discover-btn">
           <span className="wonder-btn-sparkle">✨</span>
           Let's Discover!
           <span className="wonder-btn-sparkle">✨</span>
